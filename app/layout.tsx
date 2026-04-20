@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { CommandMenu } from "@/components/command-menu";
 import { Footer } from "@/components/footer";
 
-const cormorant = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
   variable: "--font-display-loaded",
   display: "swap",
 });
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans-loaded",
   display: "swap",
 });
@@ -55,11 +56,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable}`}
+      className={`${instrumentSerif.variable} ${inter.variable}`}
       style={
         {
-          "--font-display": "var(--font-display-loaded), 'Cormorant Garamond', Georgia, serif",
-          "--font-sans": "var(--font-sans-loaded), 'Manrope', system-ui, sans-serif",
+          "--font-display": "var(--font-display-loaded), 'Instrument Serif', Georgia, serif",
+          "--font-sans": "var(--font-sans-loaded), 'Inter', system-ui, sans-serif",
         } as React.CSSProperties
       }
     >
