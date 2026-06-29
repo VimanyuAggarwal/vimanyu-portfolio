@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
-  title: "Writing",
+  title: "{f.header_1 ?? "Writing"}",
   description: "Essays, breakdowns, and finished thinking from Vimanyu Aggarwal on product, systems, and the work of making things clear.",
 };
 
@@ -80,6 +81,8 @@ const accentByTag: Record<string, string> = {
 };
 
 export default function WritingPage() {
+  const { data: cmsPage } = fetchPage('writing')
+  const f = useFields(cmsPage)
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -102,8 +105,7 @@ export default function WritingPage() {
             Finished thoughts.
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Essays, breakdowns, and pieces I have pushed far enough to stand on their own.
-            Writing is how I think — these are the thoughts I have finished thinking.
+            {f.para_1 ?? "Essays, breakdowns, and pieces I have pushed far enough to stand on their own. Writing is how I think — these are the thoughts I have finished thinking."}
           </p>
         </div>
 
@@ -200,7 +202,7 @@ export default function WritingPage() {
           <p className="text-xs text-[var(--color-muted-foreground)] leading-relaxed">
             Some of my published writing lives on the{" "}
             <a
-              href="https://www.chargebee.com/blog/author/vimanyu-aggarwal/"
+              href={f.cta_1_href ?? "https://www.chargebee.com/blog/author/vimanyu-aggarwal/"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors link-underline"

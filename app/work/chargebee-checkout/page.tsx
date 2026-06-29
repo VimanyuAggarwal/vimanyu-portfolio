@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../../lib/vunora'
 
 export const metadata: Metadata = {
-  title: "Chargebee Checkout",
+  title: "{f.header_h1_1 ?? "Chargebee Checkout"}_text_1 ?? "Checkout"}",
   description:
-    "Positioning a checkout experience as a growth engine, not just a payment screen.",
+    "{f.header_subheading_1 ?? "Positioning a checkout experience as a growth engine, not just a payment screen."}",
 };
 
 const contributions = [
@@ -55,6 +56,8 @@ const artifacts = [
 ];
 
 export default function ChargebeeCheckoutPage() {
+  const { data: cmsPage } = fetchPage('chargebee-checkout')
+  const f = useFields(cmsPage)
   return (
     <div className="pt-32 pb-24">
       {/* Back */}
@@ -64,7 +67,7 @@ export default function ChargebeeCheckoutPage() {
           className="inline-flex items-center gap-2 text-xs text-[var(--color-muted-foreground)] hover:text-[var(--color-ink)] transition-colors"
         >
           <ArrowLeft size={13} />
-          Work
+          {f.work_link_label_1 ?? "Work"}
         </Link>
       </div>
 
@@ -114,9 +117,7 @@ export default function ChargebeeCheckoutPage() {
 
           {/* Summary */}
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            I worked on the story, structure, and launch material around Chargebee Checkout,
-            helping translate a technically rich product into a clearer, more compelling
-            buyer-facing experience.
+            {f.summary_text_1 ?? "I worked on the story, structure, and launch material around Chargebee Checkout, helping translate a technically rich product into a clearer, more compelling buyer-facing experience."}
           </p>
         </div>
       </div>
@@ -160,21 +161,15 @@ export default function ChargebeeCheckoutPage() {
           <div className="grid md:grid-cols-3 gap-16">
             <div>
               <div className="doc-line mb-6">
-                <span>The challenge</span>
+                <span>{f.challenge_section_title_1 ?? "The challenge"}</span>
               </div>
             </div>
             <div className="md:col-span-2">
               <p className="text-base md:text-lg leading-relaxed text-[var(--color-graphite)] mb-6">
-                Checkout is one of the most consequential moments in a product journey — the
-                place where trust, design, speed, and localization all converge into a single
-                decision: will this person complete the transaction?
+                {f.challenge_p1_1 ?? "Checkout is one of the most consequential moments in a product journey — the place where trust, design, speed, and localization all converge into a single decision: will this person complete the transaction?"}
               </p>
               <p className="text-base leading-relaxed text-[var(--color-graphite)] mb-6">
-                But it is often explained like infrastructure. The product conversation focuses
-                on what it technically supports instead of what it strategically unlocks. The
-                challenge was to articulate why checkout quality matters for growth, trust,
-                localization, conversion, and operational scale — without reducing the product
-                to a feature list.
+                {f.challenge_p2_1 ?? "But it is often explained like infrastructure. The product conversation focuses on what it technically supports instead of what it strategically unlocks. The challenge was to articulate why checkout quality matters for growth, trust, localization, conversion, and operational scale — without reducing the product to a feature list."}
               </p>
 
               {/* Pull quote */}
@@ -189,15 +184,14 @@ export default function ChargebeeCheckoutPage() {
                   lineHeight: 1.3,
                 }}
               >
-                The job was not only to describe checkout. It was to make people feel why
-                checkout quality changes the whole business.
+                {f.pull_quote_1 ?? "The job was not only to describe checkout. It was to make people feel why checkout quality changes the whole business."}
               </blockquote>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Contributions */}
+      {/* {f.contributions_section_title_1 ?? "Contributions"} */}
       <div className="border-t border-[var(--color-chalk)] py-20 bg-[var(--color-chalk)]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="doc-line mb-12">
@@ -229,7 +223,7 @@ export default function ChargebeeCheckoutPage() {
         </div>
       </div>
 
-      {/* Artifacts */}
+      {/* {f.artifacts_section_title_1 ?? "Artifacts"} */}
       <div className="border-t border-[var(--color-chalk)] py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -238,8 +232,7 @@ export default function ChargebeeCheckoutPage() {
                 <span>Artifacts</span>
               </div>
               <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
-                Deliverables from the engagement. Some are publicly available; others are
-                internal documents shared in sanitized form.
+                {f.artifacts_description_1 ?? "Deliverables from the engagement. Some are publicly available; others are internal documents shared in sanitized form."}
               </p>
             </div>
             <div className="md:col-span-2">
@@ -267,7 +260,7 @@ export default function ChargebeeCheckoutPage() {
         </div>
       </div>
 
-      {/* Outcomes */}
+      {/* {f.outcomes_section_title_1 ?? "Outcomes"} */}
       <div className="border-t border-[var(--color-chalk)] py-20 bg-[var(--color-ink)] text-[var(--color-paper)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -301,7 +294,7 @@ export default function ChargebeeCheckoutPage() {
         </div>
       </div>
 
-      {/* Next project */}
+      {/* {f.next_project_label_1 ?? "Next"} project */}
       <div className="border-t border-[var(--color-chalk)] pt-20 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="doc-line mb-8">
           <span>Next</span>
@@ -319,7 +312,7 @@ export default function ChargebeeCheckoutPage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Premium Support
+            {f.next_project_title_1 ?? "Premium Support"}
           </h2>
           <div className="mb-2 w-10 h-10 rounded-full border border-[var(--color-chalk)] flex items-center justify-center group-hover:border-[var(--color-ink)] group-hover:bg-[var(--color-ink)] transition-all">
             <ArrowUpRight size={16} className="text-[var(--color-muted-foreground)] group-hover:text-[var(--color-paper)] transition-colors" />

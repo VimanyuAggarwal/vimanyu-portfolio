@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
-  title: "Trips",
+  title: "{f.header_1 ?? "Trips"}",
   description: "Travel archive. Places, routes, and the things that stayed.",
 };
 
 const trips = [
   {
-    title: "Tokyo in side streets and convenience store light",
+    title: "{f.marker_label_1 ?? "Tokyo"} in side streets and convenience store light",
     slug: "tokyo-side-streets",
     place: "Tokyo, Japan",
-    dates: "February 12–18, 2026",
+    dates: "February 12–18, {f.year_2026 ?? "2026"}",
     type: "Solo",
     summary:
       "A trip about pace, attention, and noticing what cities teach you when you stop rushing. Tokyo operates at a frequency I did not expect — relentless and quiet at the same time.",
@@ -24,12 +25,14 @@ const trips = [
 ];
 
 const placeholders = [
-  { label: "Archive import pending", sub: "Pre-2026 trips" },
+  { label: "{f.archive_header_1 ?? "Archive"} import pending", sub: "Pre-2026 trips" },
   { label: "Archive import pending", sub: "2024 travels" },
   { label: "Archive import pending", sub: "2023 travels" },
 ];
 
 export default function TripsPage() {
+  const { data: cmsPage } = fetchPage('trips')
+  const f = useFields(cmsPage)
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -49,11 +52,10 @@ export default function TripsPage() {
               lineHeight: 1.05,
             }}
           >
-            I want to remember places the way they actually changed me.
+            {f.hero_title_1 ?? "I want to remember places the way they actually changed me."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Through routes, textures, wrong turns, conversations, weather, and whatever stayed
-            in my head long after the trip ended. Not a highlight reel — a record.
+            {f.hero_body_1 ?? "Through routes, textures, wrong turns, conversations, weather, and whatever stayed in my head long after the trip ended. Not a highlight reel — a record."}
           </p>
         </div>
 
@@ -135,7 +137,7 @@ export default function TripsPage() {
                 <div className="flex flex-col gap-4">
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      Best memory
+                      {f.memory_label_1 ?? "Best memory"}
                     </div>
                     <p
                       className="text-sm leading-relaxed text-[var(--color-graphite)] italic"
@@ -146,7 +148,7 @@ export default function TripsPage() {
                   </div>
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      One thing I learned
+                      {f.learned_label_1 ?? "One thing I learned"}
                     </div>
                     <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
                       {trip.learned}
@@ -185,7 +187,7 @@ export default function TripsPage() {
                     {trip.photos} photos
                   </span>
                   <button className="inline-flex items-center gap-1 text-xs text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors">
-                    See all <ArrowUpRight size={12} />
+                    {f.button_see_all_1 ?? "See all"} <ArrowUpRight size={12} />
                   </button>
                 </div>
               </div>

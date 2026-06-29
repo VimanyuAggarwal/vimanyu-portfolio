@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "{f.section_label_1 ?? "About"}",
   description:
     "Vimanyu Aggarwal works at the intersection of product, story, systems, and lived curiosity. Here is the arc.",
 };
@@ -34,6 +35,8 @@ const timeline = [
 ];
 
 export default function AboutPage() {
+  const { data: cmsPage } = fetchPage('about')
+  const f = useFields(cmsPage)
   return (
     <div className="pt-32 pb-24">
       {/* Hero */}
@@ -55,7 +58,7 @@ export default function AboutPage() {
                 lineHeight: 1.05,
               }}
             >
-              I like the moment when complexity finally clicks.
+              {f.hero_headline_1 ?? "I like the moment when complexity finally clicks."}
             </h1>
 
             {/* Portrait placeholder */}
@@ -83,18 +86,13 @@ export default function AboutPage() {
           {/* Opening essay */}
           <div className="flex flex-col gap-6 pt-4">
             <p className="text-base md:text-lg leading-relaxed text-[var(--color-graphite)]">
-              The kind where a messy product, a difficult narrative, or a confusing system
-              becomes clear enough for someone to trust it, buy it, or move through it with
-              confidence.
+              {f.intro_para_1 ?? "The kind where a messy product, a difficult narrative, or a confusing system becomes clear enough for someone to trust it, buy it, or move through it with confidence."}
             </p>
             <p className="text-base leading-relaxed text-[var(--color-graphite)]">
-              That instinct has pulled me across product management, growth, application
-              support, and product marketing. It is also why I care about writing,
-              documentation, good interfaces, and the tiny details that shape how people feel.
+              {f.intro_para_2 ?? "That instinct has pulled me across product management, growth, application support, and product marketing. It is also why I care about writing, documentation, good interfaces, and the tiny details that shape how people feel."}
             </p>
             <p className="text-base leading-relaxed text-[var(--color-graphite)]">
-              This website is where those threads meet. It is where I keep my work, my notes,
-              my trips, my photos, and the thoughts I do not want to lose.
+              {f.intro_para_3 ?? "This website is where those threads meet. It is where I keep my work, my notes, my trips, my photos, and the thoughts I do not want to lose."}
             </p>
 
             {/* Quick links */}
@@ -103,28 +101,28 @@ export default function AboutPage() {
                 href="/work"
                 className="inline-flex items-center gap-1.5 text-sm text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors"
               >
-                See work <ArrowUpRight size={14} />
+                {f.link_work_label_1 ?? "See work"} <ArrowUpRight size={14} />
               </Link>
               <span className="text-[var(--color-chalk)]">·</span>
               <Link
                 href="/writing"
                 className="inline-flex items-center gap-1.5 text-sm text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors"
               >
-                Read writing <ArrowUpRight size={14} />
+                {f.link_writing_label_1 ?? "Read writing"} <ArrowUpRight size={14} />
               </Link>
               <span className="text-[var(--color-chalk)]">·</span>
               <Link
                 href="/now"
                 className="inline-flex items-center gap-1.5 text-sm text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors"
               >
-                What I&apos;m doing now <ArrowUpRight size={14} />
+                {f.link_now_label_1 ?? "What I'm doing now"} <ArrowUpRight size={14} />
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* How I work */}
+      {/* {f.section_label_2 ?? "How I work"} */}
       <div className="border-t border-[var(--color-chalk)] py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -175,7 +173,7 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-3 gap-16">
             <div>
               <div className="doc-line mb-8">
-                <span>Arc</span>
+                <span>{f.section_label_3 ?? "Arc"}</span>
               </div>
             </div>
             <div className="md:col-span-2 flex flex-col gap-0">
@@ -203,7 +201,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* Principles */}
+      {/* {f.section_label_4 ?? "Principles"} */}
       <div className="border-t border-[var(--color-chalk)] py-24 bg-[var(--color-chalk)]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -244,24 +242,18 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-3 gap-16">
             <div>
               <div className="doc-line mb-8">
-                <span>Beyond work</span>
+                <span>{f.section_label_5 ?? "Beyond work"}</span>
               </div>
             </div>
             <div className="md:col-span-2">
               <p className="text-base leading-relaxed text-[var(--color-graphite)] mb-6">
-                I travel when I can — slowly, with attention. I find that seeing new places
-                changes how I see familiar systems. A well-designed convenience store in Tokyo
-                teaches you more about friction than most product books.
+                {f.beyond_para_1 ?? "I travel when I can — slowly, with attention. I find that seeing new places changes how I see familiar systems. A well-designed convenience store in Tokyo teaches you more about friction than most product books."}
               </p>
               <p className="text-base leading-relaxed text-[var(--color-graphite)] mb-6">
-                I photograph what I do not want to forget. Not for an audience — for the record.
-                There is something about a chosen frame that forces honesty about what actually
-                mattered.
+                {f.beyond_para_2 ?? "I photograph what I do not want to forget. Not for an audience — for the record. There is something about a chosen frame that forces honesty about what actually mattered."}
               </p>
               <p className="text-base leading-relaxed text-[var(--color-graphite)]">
-                I read across product, systems theory, narrative nonfiction, and whatever
-                makes me think differently about how things work. I write to understand,
-                not to perform understanding.
+                {f.beyond_para_3 ?? "I read across product, systems theory, narrative nonfiction, and whatever makes me think differently about how things work. I write to understand, not to perform understanding."}
               </p>
 
               <div className="flex flex-wrap gap-4 mt-10">
@@ -269,19 +261,19 @@ export default function AboutPage() {
                   href="/trips"
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--color-chalk)] text-sm text-[var(--color-graphite)] rounded-sm hover:border-[var(--color-ink)] hover:text-[var(--color-ink)] transition-colors"
                 >
-                  Trips archive
+                  {f.link_trips_label_1 ?? "Trips archive"}
                 </Link>
                 <Link
                   href="/photos"
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--color-chalk)] text-sm text-[var(--color-graphite)] rounded-sm hover:border-[var(--color-ink)] hover:text-[var(--color-ink)] transition-colors"
                 >
-                  Photo archive
+                  {f.link_photos_label_1 ?? "Photo archive"}
                 </Link>
                 <Link
                   href="/garden"
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--color-chalk)] text-sm text-[var(--color-graphite)] rounded-sm hover:border-[var(--color-ink)] hover:text-[var(--color-ink)] transition-colors"
                 >
-                  Living notes
+                  {f.link_garden_label_1 ?? "Living notes"}
                 </Link>
               </div>
             </div>

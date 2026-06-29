@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "{f.work_label_1 ?? "Work"}",
   description:
     "Selected work across product storytelling, launch messaging, conversion thinking, and customer trust.",
 };
@@ -73,6 +74,8 @@ const filterTags = [
 ];
 
 export default function WorkPage() {
+  const { data: cmsPage } = fetchPage('work')
+  const f = useFields(cmsPage)
   return (
     <div className="pt-32 pb-24">
       {/* Header */}
@@ -92,12 +95,10 @@ export default function WorkPage() {
               lineHeight: 1.05,
             }}
           >
-            Work where narrative and system design collide.
+            {f.hero_headline_1 ?? "Work where narrative and system design collide."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed max-w-md">
-            The projects here span product storytelling, launch messaging, conversion thinking,
-            internal alignment, and customer trust. I like work where the question is not just
-            &ldquo;what does this do&rdquo; but &ldquo;why should anyone believe it.&rdquo;
+            {f.hero_description_1 ?? "The projects here span product storytelling, launch messaging, conversion thinking, internal alignment, and customer trust. I like work where the question is not just “what does this do” but “why should anyone believe it.”"}
           </p>
         </div>
 
@@ -189,7 +190,7 @@ export default function WorkPage() {
         </div>
       </div>
 
-      {/* Writing that shipped */}
+      {/* {f.writing_section_title_1 ?? "Writing that shipped"} */}
       <div className="border-t border-[var(--color-chalk)] py-24 mt-16 bg-[var(--color-chalk)]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -198,8 +199,7 @@ export default function WorkPage() {
                 <span>Writing that shipped</span>
               </div>
               <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
-                I do not see content as decoration around product. I see it as part of how
-                product becomes legible, trusted, and adopted.
+                {f.writing_description_1 ?? "I do not see content as decoration around product. I see it as part of how product becomes legible, trusted, and adopted."}
               </p>
             </div>
             <div className="md:col-span-2">
@@ -220,7 +220,7 @@ export default function WorkPage() {
                 href="/writing"
                 className="inline-flex items-center gap-2 mt-8 text-sm text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors"
               >
-                See all writing <ArrowUpRight size={14} />
+                {f.see_all_writing_label_1 ?? "See all writing"} <ArrowUpRight size={14} />
               </Link>
             </div>
           </div>
@@ -230,11 +230,10 @@ export default function WorkPage() {
       {/* Skills */}
       <div className="py-24 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="doc-line mb-12">
-          <span>Capabilities</span>
+          <span>{f.capabilities_label_1 ?? "Capabilities"}</span>
         </div>
         <p className="text-sm text-[var(--color-graphite)] mb-12 max-w-xl leading-relaxed">
-          My skills are less about job-title buckets and more about where I am useful: making
-          products clearer, launches sharper, systems cleaner, and experiences easier to trust.
+          {f.capabilities_description_1 ?? "My skills are less about job-title buckets and more about where I am useful: making products clearer, launches sharper, systems cleaner, and experiences easier to trust."}
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {skillGroups.map((group) => (

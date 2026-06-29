@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
-  title: "Photos",
+  title: "{f.heading_1 ?? "Photos"}",
   description: "A curated archive of frames worth keeping.",
 };
 
@@ -56,6 +57,8 @@ const gradients = [
 ];
 
 export default function PhotosPage() {
+  const { data: cmsPage } = fetchPage('photos')
+  const f = useFields(cmsPage)
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -75,17 +78,16 @@ export default function PhotosPage() {
               lineHeight: 1.05,
             }}
           >
-            Frames I keep returning to.
+            {f.heading_2 ?? "Frames I keep returning to."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Not because they are perfect, but because they hold a feeling I do not want to
-            lose. Photography is memory with better compression.
+            {f.para_1 ?? "Not because they are perfect, but because they hold a feeling I do not want to lose. Photography is memory with better compression."}
           </p>
         </div>
 
         {/* View modes */}
         <div className="flex gap-3 mb-12">
-          {["Featured", "Contact sheet", "By place", "By year"].map((mode, i) => (
+          {["Featured", "{f.heading_3 ?? "Contact sheet"}", "By place", "By year"].map((mode, i) => (
             <button
               key={mode}
               className={`px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
@@ -194,11 +196,10 @@ export default function PhotosPage() {
         {/* Archive placeholder */}
         <div className="py-16 border-t border-[var(--color-chalk)]">
           <div className="doc-line mb-8">
-            <span>Archive import</span>
+            <span>{f.heading_4 ?? "Archive import"}</span>
           </div>
           <p className="text-sm text-[var(--color-muted-foreground)] leading-relaxed max-w-md">
-            Photos from earlier years are being curated and imported. The archive will grow as
-            selections are made. Quantity is not the point — the frames worth keeping are.
+            {f.para_2 ?? "Photos from earlier years are being curated and imported. The archive will grow as selections are made. Quantity is not the point — the frames worth keeping are."}
           </p>
         </div>
       </div>
