@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Chargebee Premium Support",
   description: "Positioning support as a strategic accelerator for upmarket customers.",
 };
 
-const contributions = [
+
+export default function PremiumSupportPage() {
+  const { data: cmsPage } = fetchPage('work-chargebee-premium-support')
+  const f = useFields(cmsPage)
+  const contributions = [
   {
     label: "Messaging architecture",
     detail:
-      "Created the full Premium Support messaging document spanning the sales cycle — from first awareness through evaluation and close.",
+      "Created the full {f.heading_1 ?? "Premium Support"} messaging document spanning the sales cycle — from first awareness through evaluation and close.",
   },
   {
     label: "ICP framing",
@@ -29,8 +34,6 @@ const contributions = [
       "Created the customer-facing slides used by the sales team to explain, position, and differentiate Premium Support across deal conversations.",
   },
 ];
-
-export default function PremiumSupportPage() {
   return (
     <div className="pt-32 pb-24">
       {/* Back */}
@@ -47,7 +50,7 @@ export default function PremiumSupportPage() {
       {/* Header */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-20">
         <div className="flex flex-wrap gap-2 mb-8">
-          {["Sales Enablement", "Messaging", "ICP Framing", "Collateral"].map((tag) => (
+          {[(f.header_tag_1 ?? "Sales Enablement"), "Messaging", (f.header_tag_3 ?? "ICP Framing"), (f.header_tag_4 ?? "Collateral")].map((tag) => (
             <span
               key={tag}
               className="text-[10px] font-medium tracking-wider uppercase px-2 py-1 rounded-sm"
@@ -77,7 +80,7 @@ export default function PremiumSupportPage() {
               className="text-lg text-[var(--color-graphite)] italic mb-6"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Positioning support as a strategic accelerator for upmarket customers.
+              {f.subheading_1 ?? "Positioning support as a strategic accelerator for upmarket customers."}
             </p>
             <div className="flex gap-6 text-xs text-[var(--color-muted-foreground)] font-mono">
               <span>2025</span>
@@ -88,9 +91,7 @@ export default function PremiumSupportPage() {
             </div>
           </div>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            I worked on the messaging system for Premium Support, shaping how it was explained
-            across the sales cycle and translating a service layer into a strategic commercial
-            narrative.
+            {f.intro_body_1 ?? "I worked on the messaging system for Premium Support, shaping how it was explained across the sales cycle and translating a service layer into a strategic commercial narrative."}
           </p>
         </div>
       </div>
@@ -148,19 +149,15 @@ export default function PremiumSupportPage() {
           <div className="grid md:grid-cols-3 gap-16">
             <div>
               <div className="doc-line mb-6">
-                <span>The challenge</span>
+                <span>{f.challenge_label_1 ?? "The challenge"}</span>
               </div>
             </div>
             <div className="md:col-span-2">
               <p className="text-base md:text-lg leading-relaxed text-[var(--color-graphite)] mb-6">
-                Support is often sold as a safety net. A thing that catches you when something
-                goes wrong. That framing keeps it in the cost center bucket — something
-                organizations pay for reluctantly.
+                {f.challenge_body_1 ?? "Support is often sold as a safety net. A thing that catches you when something goes wrong. That framing keeps it in the cost center bucket — something organizations pay for reluctantly."}
               </p>
               <p className="text-base leading-relaxed text-[var(--color-graphite)] mb-6">
-                The challenge here was to position Premium Support as something more valuable:
-                a serious enablement layer for larger customers who care about responsiveness,
-                confidence, and operational momentum. Not a fallback. A lever.
+                {f.challenge_body_2 ?? "The challenge here was to position Premium Support as something more valuable: a serious enablement layer for larger customers who care about responsiveness, confidence, and operational momentum. Not a fallback. A lever."}
               </p>
 
               <blockquote
@@ -174,15 +171,14 @@ export default function PremiumSupportPage() {
                   lineHeight: 1.3,
                 }}
               >
-                The best support is invisible when things work and transformative when they
-                do not. The messaging had to make that visible.
+                {f.blockquote_1 ?? "The best support is invisible when things work and transformative when they do not. The messaging had to make that visible."}
               </blockquote>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Contributions */}
+      {/* {f.contributions_label_1 ?? "Contributions"} */}
       <div className="border-t border-[var(--color-chalk)] py-20 bg-[var(--color-chalk)]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="doc-line mb-12">
@@ -209,7 +205,7 @@ export default function PremiumSupportPage() {
         </div>
       </div>
 
-      {/* Outcomes */}
+      {/* {f.outcomes_label_1 ?? "Outcomes"} */}
       <div className="border-t border-[var(--color-chalk)] py-20 bg-[var(--color-ink)] text-[var(--color-paper)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -242,7 +238,7 @@ export default function PremiumSupportPage() {
       {/* Back to work */}
       <div className="border-t border-[var(--color-chalk)] pt-20 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="doc-line mb-8">
-          <span>All work</span>
+          <span>{f.all_work_label_1 ?? "All work"}</span>
         </div>
         <Link
           href="/work"
@@ -257,7 +253,7 @@ export default function PremiumSupportPage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Back to work overview
+            {f.back_to_work_heading_1 ?? "Back to work overview"}
           </h2>
           <div className="mb-2 w-10 h-10 rounded-full border border-[var(--color-chalk)] flex items-center justify-center group-hover:border-[var(--color-ink)] group-hover:bg-[var(--color-ink)] transition-all">
             <ArrowUpRight size={16} className="text-[var(--color-muted-foreground)] group-hover:text-[var(--color-paper)] transition-colors" />

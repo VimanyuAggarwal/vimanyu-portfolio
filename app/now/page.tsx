@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Now",
@@ -58,6 +59,8 @@ const sections = [
 ];
 
 export default function NowPage() {
+  const { data: cmsPage } = fetchPage('now')
+  const f = useFields(cmsPage)
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -77,15 +80,14 @@ export default function NowPage() {
               lineHeight: 1.05,
             }}
           >
-            The honest current state.
+            {f.hero_heading_1 ?? "The honest current state."}
           </h1>
           <div>
             <p className="text-base text-[var(--color-graphite)] leading-relaxed mb-4">
-              This is the big-picture version of what I am focused on right now. Not a feed.
-              Not a highlight reel. A page in the tradition of Derek Sivers&apos; /now movement.
+              {f.hero_para_1 ?? "This is the big-picture version of what I am focused on right now. Not a feed. Not a highlight reel. A page in the tradition of Derek Sivers' /now movement."}
             </p>
             <p className="text-xs font-mono text-[var(--color-muted-foreground)]">
-              Last updated: April 2026
+              {f.hero_last_updated_1 ?? "Last updated: April 2026"}
             </p>
           </div>
         </div>
@@ -142,16 +144,16 @@ export default function NowPage() {
         {/* Footer note */}
         <div className="pt-16">
           <p className="text-xs text-[var(--color-muted-foreground)] max-w-md leading-relaxed">
-            This page is manually updated. The idea comes from{" "}
+            {f.footer_note_1 ?? "This page is manually updated. The idea comes from "}{" "}
             <a
-              href="https://nownownow.com/about"
+              href={f.cta_1_href ?? "https://nownownow.com/about"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors link-underline"
             >
-              Derek Sivers and the /now movement
+              {f.footer_link_label_1 ?? "Derek Sivers and the /now movement"}
             </a>
-            . If you have your own /now page, I would be curious to read it.
+            {f.footer_note_2 ?? ". If you have your own /now page, I would be curious to read it."}
           </p>
         </div>
       </div>

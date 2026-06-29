@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Writing",
   description: "Essays, breakdowns, and finished thinking from Vimanyu Aggarwal on product, systems, and the work of making things clear.",
 };
 
-const essays = [
+
+
+
+export default function WritingPage() {
+  const { data: cmsPage } = fetchPage('writing')
+  const f = useFields(cmsPage)
+  const essays = [
   {
     title: "What makes a checkout feel trustworthy before it feels fast",
     summary:
@@ -44,7 +51,7 @@ const essays = [
     summary:
       "The most undervalued skill in product marketing is translating technical precision into human clarity — without losing what makes the product actually good.",
     date: "January 2026",
-    tags: ["Product Marketing", "Messaging", "Writing"],
+    tags: ["Product Marketing", "Messaging", (f.header_label_1 ?? "Writing")],
     status: "draft" as const,
     readTime: "5 min",
     external: false,
@@ -62,10 +69,8 @@ const essays = [
     href: "#",
   },
 ];
-
-const categories = ["All", "Product", "Marketing", "Checkout", "Customer experience", "Systems", "Writing"];
-
-const accentByTag: Record<string, string> = {
+  const categories = ["All", "Product", "Marketing", "Checkout", "Customer experience", "Systems", "Writing"];
+  const accentByTag: Record<string, string> = {
   Product: "var(--color-rust)",
   Marketing: "var(--color-brass)",
   Checkout: "var(--color-rust)",
@@ -78,8 +83,6 @@ const accentByTag: Record<string, string> = {
   "Product Marketing": "var(--color-brass)",
   Messaging: "var(--color-rust)",
 };
-
-export default function WritingPage() {
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -99,11 +102,10 @@ export default function WritingPage() {
               lineHeight: 1.05,
             }}
           >
-            Finished thoughts.
+            {f.heading_1 ?? "Finished thoughts."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Essays, breakdowns, and pieces I have pushed far enough to stand on their own.
-            Writing is how I think — these are the thoughts I have finished thinking.
+            {f.subheading_1 ?? "Essays, breakdowns, and pieces I have pushed far enough to stand on their own.\n            Writing is how I think — these are the thoughts I have finished thinking."}
           </p>
         </div>
 
@@ -143,7 +145,7 @@ export default function WritingPage() {
                 </span>
                 {essay.status === "draft" && (
                   <span className="text-[9px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] border border-current px-1 py-0.5 w-fit">
-                    Draft
+                    {f.draft_label_1 ?? "Draft"}
                   </span>
                 )}
               </div>
@@ -187,7 +189,7 @@ export default function WritingPage() {
               {essay.external && (
                 <div className="flex-shrink-0 self-start md:self-center">
                   <span className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] border border-[var(--color-chalk)] px-2 py-1 rounded-sm">
-                    ↗ Chargebee
+                    {f.external_indicator_1 ?? "↗ Chargebee"}
                   </span>
                 </div>
               )}
@@ -198,16 +200,16 @@ export default function WritingPage() {
         {/* Note on external work */}
         <div className="pt-16 max-w-lg">
           <p className="text-xs text-[var(--color-muted-foreground)] leading-relaxed">
-            Some of my published writing lives on the{" "}
+            {f.footer_text_part_1 ?? "Some of my published writing lives on the "}{" "}
             <a
-              href="https://www.chargebee.com/blog/author/vimanyu-aggarwal/"
+              href={f.cta_1_href ?? "https://www.chargebee.com/blog/author/vimanyu-aggarwal/"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors link-underline"
             >
-              Chargebee blog
+              {f.footer_link_1 ?? "Chargebee blog"}
             </a>
-            . Essays marked with ↗ will open there. The rest live here.
+            {f.footer_text_part_2 ?? ". Essays marked with ↗ will open there. The rest live here."}
           </p>
         </div>
       </div>

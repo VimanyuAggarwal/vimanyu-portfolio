@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Photos",
@@ -17,7 +18,18 @@ const series = [
   },
 ];
 
-const featuredPhotos = [
+
+const gradients = [
+  "linear-gradient(135deg, #1a2a3a 0%, #0d1822 100%)",
+  "linear-gradient(160deg, #2a1a1a 0%, #1a0f0f 100%)",
+  "linear-gradient(145deg, #1a2518 0%, #0f180d 100%)",
+  "linear-gradient(150deg, #1e2025 0%, #12141a 100%)",
+];
+
+export default function PhotosPage() {
+  const { data: cmsPage } = fetchPage('photos')
+  const f = useFields(cmsPage)
+  const featured{f.header_label_1 ?? "Photos"} = [
   {
     title: "Station platform, blue hour",
     place: "Tokyo, Japan",
@@ -47,15 +59,6 @@ const featuredPhotos = [
     size: "square",
   },
 ];
-
-const gradients = [
-  "linear-gradient(135deg, #1a2a3a 0%, #0d1822 100%)",
-  "linear-gradient(160deg, #2a1a1a 0%, #1a0f0f 100%)",
-  "linear-gradient(145deg, #1a2518 0%, #0f180d 100%)",
-  "linear-gradient(150deg, #1e2025 0%, #12141a 100%)",
-];
-
-export default function PhotosPage() {
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -75,33 +78,32 @@ export default function PhotosPage() {
               lineHeight: 1.05,
             }}
           >
-            Frames I keep returning to.
+            {f.hero_heading_1 ?? "Frames I keep returning to."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Not because they are perfect, but because they hold a feeling I do not want to
-            lose. Photography is memory with better compression.
+            {f.hero_paragraph_1 ?? "Not because they are perfect, but because they hold a feeling I do not want to lose. Photography is memory with better compression."}
           </p>
         </div>
 
         {/* View modes */}
         <div className="flex gap-3 mb-12">
-          {["Featured", "Contact sheet", "By place", "By year"].map((mode, i) => (
+          {["Featured", (f.contact_sheet_label_1 ?? "Contact sheet"), "By place", "By year"].map((mode, i) => (
             <button
-              key={mode}
+              key={f.view_mode_label_1 ?? mode}
               className={`px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
                 i === 0
                   ? "bg-[var(--color-ink)] text-[var(--color-paper)] border-[var(--color-ink)]"
                   : "border-[var(--color-chalk)] text-[var(--color-graphite)] hover:border-[var(--color-ink)]"
               }`}
             >
-              {mode}
+              {f.view_mode_label_2 ?? mode}
             </button>
           ))}
         </div>
 
         {/* Series header */}
         {series.map((s) => (
-          <div key={s.name} className="mb-8">
+          <div key={f.series_title_1 ?? s.name} className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2
@@ -156,8 +158,8 @@ export default function PhotosPage() {
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
                 style={{ background: "linear-gradient(to top, rgba(15,23,32,0.9), transparent)" }}
               >
-                <p className="text-xs font-medium text-[var(--color-paper)] mb-1">{photo.title}</p>
-                <p className="text-[10px] text-[var(--color-chalk)]/70 italic">{photo.caption}</p>
+                <p className="text-xs font-medium text-[var(--color-paper)] mb-1">{f.photo_title_1 ?? photo.title}</p>
+                <p className="text-[10px] text-[var(--color-chalk)]/70 italic">{f.photo_caption_1 ?? photo.caption}</p>
               </div>
 
               {/* Slot label */}
@@ -194,11 +196,10 @@ export default function PhotosPage() {
         {/* Archive placeholder */}
         <div className="py-16 border-t border-[var(--color-chalk)]">
           <div className="doc-line mb-8">
-            <span>Archive import</span>
+            <span>{f.archive_label_1 ?? "Archive import"}</span>
           </div>
           <p className="text-sm text-[var(--color-muted-foreground)] leading-relaxed max-w-md">
-            Photos from earlier years are being curated and imported. The archive will grow as
-            selections are made. Quantity is not the point — the frames worth keeping are.
+            {f.archive_description_1 ?? "Photos from earlier years are being curated and imported. The archive will grow as selections are made. Quantity is not the point — the frames worth keeping are."}
           </p>
         </div>
       </div>
