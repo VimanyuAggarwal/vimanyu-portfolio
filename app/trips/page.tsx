@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Trips",
@@ -23,19 +24,21 @@ const trips = [
   },
 ];
 
-const placeholders = [
-  { label: "Archive import pending", sub: "Pre-2026 trips" },
+
+export default function TripsPage() {
+  const { data: cmsPage } = fetchPage('trips')
+  const f = useFields(cmsPage)
+  const placeholders = [
+  { label: "Archive import pending", sub: "Pre-{f.year_2026_label ?? "2026"} trips" },
   { label: "Archive import pending", sub: "2024 travels" },
   { label: "Archive import pending", sub: "2023 travels" },
 ];
-
-export default function TripsPage() {
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="doc-line mb-10">
-          <span>Trips</span>
+          <span>{f.header_label_1 ?? "Trips"}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-end mb-20">
@@ -49,11 +52,10 @@ export default function TripsPage() {
               lineHeight: 1.05,
             }}
           >
-            I want to remember places the way they actually changed me.
+            {f.hero_title_1 ?? "I want to remember places the way they actually changed me."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Through routes, textures, wrong turns, conversations, weather, and whatever stayed
-            in my head long after the trip ended. Not a highlight reel — a record.
+            {f.hero_description_1 ?? "Through routes, textures, wrong turns, conversations, weather, and whatever stayed in my head long after the trip ended. Not a highlight reel — a record."}
           </p>
         </div>
 
@@ -72,7 +74,7 @@ export default function TripsPage() {
               `,
             }}
           />
-          {/* Tokyo marker */}
+          {/* {f.tokyo_marker_label_1 ?? "Tokyo"} marker */}
           <div className="absolute" style={{ top: "38%", left: "80%" }}>
             <div className="flex flex-col items-center">
               <div className="w-2 h-2 rounded-full bg-[var(--color-brass)] relative">
@@ -104,14 +106,14 @@ export default function TripsPage() {
                 <div className="flex flex-wrap items-center gap-4 mb-4">
                   <div className="flex items-center gap-1.5 text-xs text-[var(--color-muted-foreground)]">
                     <MapPin size={12} />
-                    {trip.place}
+                    {f.trip_place_1 ?? trip.place}
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-[var(--color-muted-foreground)]">
                     <Calendar size={12} />
-                    {trip.dates}
+                    {f.trip_dates_1 ?? trip.dates}
                   </div>
                   <span className="text-[10px] font-medium tracking-wider uppercase px-2 py-0.5 rounded-sm bg-[var(--color-chalk)] text-[var(--color-graphite)]">
-                    {trip.type}
+                    {f.trip_type_1 ?? trip.type}
                   </span>
                 </div>
 
@@ -125,17 +127,17 @@ export default function TripsPage() {
                     letterSpacing: "-0.01em",
                   }}
                 >
-                  {trip.title}
+                  {f.trip_title_1 ?? trip.title}
                 </h2>
 
                 <p className="text-sm text-[var(--color-graphite)] leading-relaxed mb-6 max-w-xl">
-                  {trip.summary}
+                  {f.trip_summary_1 ?? trip.summary}
                 </p>
 
                 <div className="flex flex-col gap-4">
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      Best memory
+                      {f.memory_header_1 ?? "Best memory"}
                     </div>
                     <p
                       className="text-sm leading-relaxed text-[var(--color-graphite)] italic"
@@ -146,10 +148,10 @@ export default function TripsPage() {
                   </div>
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      One thing I learned
+                      {f.learned_header_1 ?? "One thing I learned"}
                     </div>
                     <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
-                      {trip.learned}
+                      {f.trip_learned_1 ?? trip.learned}
                     </p>
                   </div>
                 </div>
@@ -182,10 +184,10 @@ export default function TripsPage() {
                 </div>
                 <div className="flex items-center justify-between pt-1">
                   <span className="text-xs text-[var(--color-muted-foreground)]">
-                    {trip.photos} photos
+                    {f.trip_photos_count_1 ?? trip.photos} photos
                   </span>
                   <button className="inline-flex items-center gap-1 text-xs text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors">
-                    See all <ArrowUpRight size={12} />
+                    {f.see_all_label_1 ?? "See all"} <ArrowUpRight size={12} />
                   </button>
                 </div>
               </div>
@@ -205,10 +207,10 @@ export default function TripsPage() {
                 className="aspect-video rounded-sm border border-dashed border-[var(--color-chalk)] flex flex-col items-center justify-center gap-2 p-6 text-center"
               >
                 <span className="text-xs font-medium text-[var(--color-muted-foreground)]">
-                  {p.label}
+                  {f.placeholder_label_1 ?? p.label}
                 </span>
                 <span className="text-[10px] text-[var(--color-muted-foreground)]/60">
-                  {p.sub}
+                  {f.placeholder_sub_1 ?? p.sub}
                 </span>
               </div>
             ))}
