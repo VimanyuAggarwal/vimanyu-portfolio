@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Writing",
   description: "Essays, breakdowns, and finished thinking from Vimanyu Aggarwal on product, systems, and the work of making things clear.",
 };
 
-const essays = [
+
+
+
+export default function WritingPage() {
+  const { data: cmsPage } = fetchPage('writing')
+  const f = useFields(cmsPage)
+  const essays = [
   {
     title: "What makes a checkout feel trustworthy before it feels fast",
     summary:
@@ -44,7 +51,7 @@ const essays = [
     summary:
       "The most undervalued skill in product marketing is translating technical precision into human clarity — without losing what makes the product actually good.",
     date: "January 2026",
-    tags: ["Product Marketing", "Messaging", "Writing"],
+    tags: ["Product Marketing", "Messaging", (f.breadcrumb_label_1 ?? "Writing")],
     status: "draft" as const,
     readTime: "5 min",
     external: false,
@@ -62,10 +69,8 @@ const essays = [
     href: "#",
   },
 ];
-
-const categories = ["All", "Product", "Marketing", "Checkout", "Customer experience", "Systems", "Writing"];
-
-const accentByTag: Record<string, string> = {
+  const categories = ["All", "Product", "Marketing", "Checkout", "Customer experience", "Systems", "Writing"];
+  const accentByTag: Record<string, string> = {
   Product: "var(--color-rust)",
   Marketing: "var(--color-brass)",
   Checkout: "var(--color-rust)",
@@ -78,8 +83,6 @@ const accentByTag: Record<string, string> = {
   "Product Marketing": "var(--color-brass)",
   Messaging: "var(--color-rust)",
 };
-
-export default function WritingPage() {
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -99,11 +102,10 @@ export default function WritingPage() {
               lineHeight: 1.05,
             }}
           >
-            Finished thoughts.
+            {f.page_heading_1 ?? "Finished thoughts."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Essays, breakdowns, and pieces I have pushed far enough to stand on their own.
-            Writing is how I think — these are the thoughts I have finished thinking.
+            {f.page_subheading_1 ?? "Essays, breakdowns, and pieces I have pushed far enough to stand on their own. Writing is how I think — these are the thoughts I have finished thinking."}
           </p>
         </div>
 
@@ -111,7 +113,7 @@ export default function WritingPage() {
         <div className="flex flex-wrap gap-2 mb-16">
           {categories.map((cat) => (
             <span
-              key={cat}
+              key={f.filter_all_label_1 ?? cat}
               className={`px-3 py-1.5 text-xs font-medium rounded-sm border cursor-pointer transition-colors ${
                 cat === "All"
                   ? "bg-[var(--color-ink)] text-[var(--color-paper)] border-[var(--color-ink)]"
@@ -136,10 +138,10 @@ export default function WritingPage() {
               {/* Date + read time */}
               <div className="flex md:flex-col gap-4 md:gap-1 flex-shrink-0 md:w-28">
                 <span className="font-mono text-[10px] text-[var(--color-muted-foreground)]">
-                  {essay.date}
+                  {f.essay_date_1 ?? essay.date}
                 </span>
                 <span className="font-mono text-[10px] text-[var(--color-muted-foreground)]">
-                  {essay.readTime}
+                  {f.essay_read_time_1 ?? essay.readTime}
                 </span>
                 {essay.status === "draft" && (
                   <span className="text-[9px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] border border-current px-1 py-0.5 w-fit">
@@ -153,7 +155,7 @@ export default function WritingPage() {
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {essay.tags.map((tag) => (
                     <span
-                      key={tag}
+                      key={f.essay_tag_1 ?? tag}
                       className="text-[9px] font-medium tracking-wider uppercase px-1.5 py-0.5 rounded-sm"
                       style={{
                         background: `${accentByTag[tag] || "var(--color-graphite)"}12`,
@@ -176,10 +178,10 @@ export default function WritingPage() {
                     lineHeight: 1.2,
                   }}
                 >
-                  {essay.title}
+                  {f.essay_title_1 ?? essay.title}
                 </h2>
                 <p className="text-sm text-[var(--color-graphite)] leading-relaxed max-w-xl">
-                  {essay.summary}
+                  {f.essay_summary_1 ?? essay.summary}
                 </p>
               </div>
 
@@ -198,16 +200,16 @@ export default function WritingPage() {
         {/* Note on external work */}
         <div className="pt-16 max-w-lg">
           <p className="text-xs text-[var(--color-muted-foreground)] leading-relaxed">
-            Some of my published writing lives on the{" "}
+            {f.footer_note_text_1 ?? "Some of my published writing lives on the"}{" "}
             <a
-              href="https://www.chargebee.com/blog/author/vimanyu-aggarwal/"
+              href={f.cta_1_href ?? "https://www.chargebee.com/blog/author/vimanyu-aggarwal/"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors link-underline"
             >
-              Chargebee blog
+              {f.footer_link_label_1 ?? "Chargebee blog"}
             </a>
-            . Essays marked with ↗ will open there. The rest live here.
+            {f.footer_closing_text_1 ?? ". Essays marked with ↗ will open there. The rest live here."}
           </p>
         </div>
       </div>
