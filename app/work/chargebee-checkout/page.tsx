@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Chargebee Checkout",
@@ -8,53 +9,55 @@ export const metadata: Metadata = {
     "Positioning a checkout experience as a growth engine, not just a payment screen.",
 };
 
-const contributions = [
-  {
-    label: "Long-form content",
-    detail:
-      'Wrote and drove the "Ultimate Guide to a Seamless Checkout Experience" — a comprehensive resource making the case for checkout quality as a growth lever.',
-  },
-  {
-    label: "Product narrative series",
-    detail:
-      '"Unboxing Chargebee Checkout" — a documentation-style content series explaining the product\'s depth to buyers who needed to understand before they trusted.',
-  },
-  {
-    label: "Landing page messaging",
-    detail:
-      "Created the full landing page content system: H1, subheading, key benefit messaging, and detailed feature narrative for the Chargebee Checkout product page.",
-  },
-  {
-    label: "Design vision board",
-    detail:
-      "Prepared a visual direction board to align design and marketing on the aesthetic and tone of the checkout experience launch — making internal alignment faster.",
-  },
-  {
-    label: "Demo experience design",
-    detail:
-      "Designed the pricing and checkout demo experience to help prospects feel the product rather than just read about it.",
-  },
-  {
-    label: "Internal launch hype",
-    detail:
-      "Created an internal hype video in Adobe After Effects to align and energize the team ahead of launch — treating internal momentum as a launch variable.",
-  },
-  {
-    label: "Launch documentation system",
-    detail:
-      "Built and maintained a central Notion repository of all launch material — messaging docs, asset links, timelines, and internal references — so that nothing got lost between teams.",
-  },
-];
 
-const artifacts = [
-  { label: "Guide", name: "Ultimate Guide to a Seamless Checkout Experience", type: "Long-form content" },
-  { label: "Series", name: "Unboxing Chargebee Checkout", type: "Content series" },
-  { label: "Page", name: "Checkout landing page messaging", type: "Copywriting" },
-  { label: "Video", name: "Internal launch hype reel", type: "Adobe After Effects" },
-  { label: "System", name: "Launch documentation repository", type: "Notion" },
-];
 
 export default function ChargebeeCheckoutPage() {
+  const { data: cmsPage } = fetchPage('chargebee-checkout')
+  const f = useFields(cmsPage)
+  const contributions = [
+  {
+    label: (f.data_contributions_1 ?? "Long-form content"),
+    detail:
+      (f.data_contributions_2 ?? 'Wrote and drove the "Ultimate Guide to a Seamless Checkout Experience" — a comprehensive resource making the case for checkout quality as a growth lever.'),
+  },
+  {
+    label: (f.data_contributions_3 ?? "Product narrative series"),
+    detail:
+      (f.data_contributions_4 ?? '"Unboxing Chargebee Checkout" — a documentation-style content series explaining the product\\\'s depth to buyers who needed to understand before they trusted.'),
+  },
+  {
+    label: (f.data_contributions_5 ?? "Landing page messaging"),
+    detail:
+      (f.data_contributions_6 ?? "Created the full landing page content system: H1, subheading, key benefit messaging, and detailed feature narrative for the Chargebee Checkout product page."),
+  },
+  {
+    label: (f.data_contributions_7 ?? "Design vision board"),
+    detail:
+      (f.data_contributions_8 ?? "Prepared a visual direction board to align design and marketing on the aesthetic and tone of the checkout experience launch — making internal alignment faster."),
+  },
+  {
+    label: (f.data_contributions_9 ?? "Demo experience design"),
+    detail:
+      (f.data_contributions_10 ?? "Designed the pricing and checkout demo experience to help prospects feel the product rather than just read about it."),
+  },
+  {
+    label: (f.data_contributions_11 ?? "Internal launch hype"),
+    detail:
+      (f.data_contributions_12 ?? "Created an internal hype video in Adobe After Effects to align and energize the team ahead of launch — treating internal momentum as a launch variable."),
+  },
+  {
+    label: (f.data_contributions_13 ?? "Launch documentation system"),
+    detail:
+      (f.data_contributions_14 ?? "Built and maintained a central Notion repository of all launch material — messaging docs, asset links, timelines, and internal references — so that nothing got lost between teams."),
+  },
+];
+  const artifacts = [
+  { label: "Guide", name: "Ultimate Guide to a Seamless Checkout Experience", type: "Long-form content" },
+  { label: (f.data_artifacts_16 ?? "Series"), name: "Unboxing Chargebee Checkout", type: "Content series" },
+  { label: (f.data_artifacts_17 ?? "Page"), name: "Checkout landing page messaging", type: "Copywriting" },
+  { label: (f.data_artifacts_18 ?? "Video"), name: "Internal launch hype reel", type: "Adobe After Effects" },
+  { label: (f.data_artifacts_19 ?? "System"), name: "Launch documentation repository", type: "Notion" },
+];
   return (
     <div className="pt-32 pb-24">
       {/* Back */}
@@ -64,7 +67,7 @@ export default function ChargebeeCheckoutPage() {
           className="inline-flex items-center gap-2 text-xs text-[var(--color-muted-foreground)] hover:text-[var(--color-ink)] transition-colors"
         >
           <ArrowLeft size={13} />
-          Work
+          {f.work_link_label_1 ?? "Work"}
         </Link>
       </div>
 
@@ -101,7 +104,7 @@ export default function ChargebeeCheckoutPage() {
               className="text-lg text-[var(--color-graphite)] italic mb-6"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Positioning a checkout experience as a growth engine, not just a payment screen.
+              {f.subheading_1 ?? "Positioning a checkout experience as a growth engine, not just a payment screen."}
             </p>
             <div className="flex gap-6 text-xs text-[var(--color-muted-foreground)] font-mono">
               <span>2025</span>
@@ -114,9 +117,7 @@ export default function ChargebeeCheckoutPage() {
 
           {/* Summary */}
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            I worked on the story, structure, and launch material around Chargebee Checkout,
-            helping translate a technically rich product into a clearer, more compelling
-            buyer-facing experience.
+            {f.summary_1 ?? "I worked on the story, structure, and launch material around Chargebee Checkout, helping translate a technically rich product into a clearer, more compelling buyer-facing experience."}
           </p>
         </div>
       </div>
@@ -160,21 +161,15 @@ export default function ChargebeeCheckoutPage() {
           <div className="grid md:grid-cols-3 gap-16">
             <div>
               <div className="doc-line mb-6">
-                <span>The challenge</span>
+                <span>{f.challenge_heading_1 ?? "The challenge"}</span>
               </div>
             </div>
             <div className="md:col-span-2">
               <p className="text-base md:text-lg leading-relaxed text-[var(--color-graphite)] mb-6">
-                Checkout is one of the most consequential moments in a product journey — the
-                place where trust, design, speed, and localization all converge into a single
-                decision: will this person complete the transaction?
+                {f.challenge_para_1 ?? "Checkout is one of the most consequential moments in a product journey — the place where trust, design, speed, and localization all converge into a single decision: will this person complete the transaction?"}
               </p>
               <p className="text-base leading-relaxed text-[var(--color-graphite)] mb-6">
-                But it is often explained like infrastructure. The product conversation focuses
-                on what it technically supports instead of what it strategically unlocks. The
-                challenge was to articulate why checkout quality matters for growth, trust,
-                localization, conversion, and operational scale — without reducing the product
-                to a feature list.
+                {f.challenge_para_2 ?? "But it is often explained like infrastructure. The product conversation focuses on what it technically supports instead of what it strategically unlocks. The challenge was to articulate why checkout quality matters for growth, trust, localization, conversion, and operational scale — without reducing the product to a feature list."}
               </p>
 
               {/* Pull quote */}
@@ -189,15 +184,14 @@ export default function ChargebeeCheckoutPage() {
                   lineHeight: 1.3,
                 }}
               >
-                The job was not only to describe checkout. It was to make people feel why
-                checkout quality changes the whole business.
+                {f.pull_quote_1 ?? "The job was not only to describe checkout. It was to make people feel why checkout quality changes the whole business."}
               </blockquote>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Contributions */}
+      {/* {f.contributions_heading_1 ?? "Contributions"} */}
       <div className="border-t border-[var(--color-chalk)] py-20 bg-[var(--color-chalk)]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="doc-line mb-12">
@@ -229,7 +223,7 @@ export default function ChargebeeCheckoutPage() {
         </div>
       </div>
 
-      {/* Artifacts */}
+      {/* {f.artifacts_heading_1 ?? "Artifacts"} */}
       <div className="border-t border-[var(--color-chalk)] py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -238,8 +232,7 @@ export default function ChargebeeCheckoutPage() {
                 <span>Artifacts</span>
               </div>
               <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
-                Deliverables from the engagement. Some are publicly available; others are
-                internal documents shared in sanitized form.
+                {f.artifacts_desc_1 ?? "Deliverables from the engagement. Some are publicly available; others are internal documents shared in sanitized form."}
               </p>
             </div>
             <div className="md:col-span-2">
@@ -267,7 +260,7 @@ export default function ChargebeeCheckoutPage() {
         </div>
       </div>
 
-      {/* Outcomes */}
+      {/* {f.outcomes_heading_1 ?? "Outcomes"} */}
       <div className="border-t border-[var(--color-chalk)] py-20 bg-[var(--color-ink)] text-[var(--color-paper)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -301,7 +294,7 @@ export default function ChargebeeCheckoutPage() {
         </div>
       </div>
 
-      {/* Next project */}
+      {/* {f.next_heading_1 ?? "Next"} project */}
       <div className="border-t border-[var(--color-chalk)] pt-20 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="doc-line mb-8">
           <span>Next</span>
@@ -319,7 +312,7 @@ export default function ChargebeeCheckoutPage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Premium Support
+            {f.next_project_label_1 ?? "Premium Support"}
           </h2>
           <div className="mb-2 w-10 h-10 rounded-full border border-[var(--color-chalk)] flex items-center justify-center group-hover:border-[var(--color-ink)] group-hover:bg-[var(--color-ink)] transition-all">
             <ArrowUpRight size={16} className="text-[var(--color-muted-foreground)] group-hover:text-[var(--color-paper)] transition-colors" />

@@ -6,8 +6,11 @@ import { WritingBrain } from "@/components/home/writing-brain";
 import { LifeSection } from "@/components/home/life-section";
 import { NowPreview } from "@/components/home/now-preview";
 import { ContactCTA } from "@/components/home/contact-cta";
+import { fetchPage, useFields } from '../lib/vunora'
 
 export default function Home() {
+  const { data: cmsPage } = fetchPage('home')
+  const f = useFields(cmsPage)
   return (
     <>
       <HeroSection />
