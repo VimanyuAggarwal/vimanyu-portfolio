@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 import { Send, ExternalLink, GitBranch, Mail } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
-const topics = [
-  "Collaboration",
-  "Work opportunity",
-  "Writing",
-  "Website",
-  "Just saying hello",
-];
 
 export default function ContactPage() {
+  const { data: cmsPage } = fetchPage('contact')
+  const f = useFields(cmsPage)
+  const topics = [
+  (f.data_topics_1 ?? "Collaboration"),
+  (f.data_topics_2 ?? "Work opportunity"),
+  (f.data_topics_3 ?? "Writing"),
+  (f.data_topics_4 ?? "Website"),
+  (f.data_topics_5 ?? "Just saying hello"),
+];
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -51,7 +54,7 @@ export default function ContactPage() {
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="doc-line mb-10">
-          <span>Contact</span>
+          <span>{f.section_title_1 ?? "Contact"}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-16 lg:gap-24">
@@ -68,13 +71,11 @@ export default function ContactPage() {
                 lineHeight: 1.05,
               }}
             >
-              Say hello.
+              {f.heading_1 ?? "Say hello."}
             </h1>
 
             <p className="text-base text-[var(--color-graphite)] leading-relaxed mb-12 max-w-sm">
-              If you want to talk about product storytelling, launches, writing, systems,
-              travel, thoughtful internet projects, or something adjacent — I would love to
-              hear from you.
+              {f.para_1 ?? "If you want to talk about product storytelling, launches, writing, systems, travel, thoughtful internet projects, or something adjacent — I would love to hear from you."}
             </p>
 
             {/* Direct links */}
@@ -89,7 +90,7 @@ export default function ContactPage() {
                 hello@vimanyuaggarwal.com
               </a>
               <a
-                href="https://linkedin.com/in/vimanyu-aggarwal"
+                href={f.cta_1_href ?? "https://linkedin.com/in/vimanyu-aggarwal"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-4 text-sm text-[var(--color-graphite)] hover:text-[var(--color-ink)] transition-colors"
@@ -97,10 +98,10 @@ export default function ContactPage() {
                 <div className="w-9 h-9 rounded-full border border-[var(--color-chalk)] flex items-center justify-center group-hover:border-[var(--color-ink)] transition-colors">
                   <ExternalLink size={15} />
                 </div>
-                LinkedIn
+                {f.link_2_label ?? "LinkedIn"}
               </a>
               <a
-                href="https://github.com/vimanyu"
+                href={f.cta_2_href ?? "https://github.com/vimanyu"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-4 text-sm text-[var(--color-graphite)] hover:text-[var(--color-ink)] transition-colors"
@@ -108,7 +109,7 @@ export default function ContactPage() {
                 <div className="w-9 h-9 rounded-full border border-[var(--color-chalk)] flex items-center justify-center group-hover:border-[var(--color-ink)] transition-colors">
                   <GitBranch size={15} />
                 </div>
-                GitHub
+                {f.link_3_label ?? "GitHub"}
               </a>
             </div>
 
@@ -116,8 +117,7 @@ export default function ContactPage() {
             <div className="mt-12 flex items-start gap-3 p-4 border border-[var(--color-chalk)] rounded-sm">
               <span className="w-2 h-2 rounded-full bg-[var(--color-moss)] flex-shrink-0 mt-1" />
               <p className="text-xs text-[var(--color-graphite)] leading-relaxed">
-                Open to interesting conversations about product, storytelling, and thoughtful
-                digital work. Response time is usually within a few days.
+                {f.availability_note_1 ?? "Open to interesting conversations about product, storytelling, and thoughtful digital work. Response time is usually within a few days."}
               </p>
             </div>
           </div>
@@ -137,10 +137,10 @@ export default function ContactPage() {
                     color: "var(--color-ink)",
                   }}
                 >
-                  Message received.
+                  {f.success_heading_1 ?? "Message received."}
                 </h2>
                 <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
-                  I will get back to you as soon as I can. Usually within a few days.
+                  {f.success_para_1 ?? "I will get back to you as soon as I can. Usually within a few days."}
                 </p>
               </div>
             ) : (
@@ -158,7 +158,7 @@ export default function ContactPage() {
                     type="text"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Your name"
+                    placeholder={f.placeholder_name_1 ?? "Your name"}
                     minLength={2}
                     required
                     className={`px-4 py-3 text-sm bg-[var(--color-paper)] border rounded-sm outline-none transition-colors placeholder:text-[var(--color-muted-foreground)] ${
@@ -172,7 +172,7 @@ export default function ContactPage() {
                   )}
                 </div>
 
-                {/* Email */}
+                {/* {f.label_email_1 ?? "Email"} */}
                 <div className="flex flex-col gap-2">
                   <label className="text-xs font-medium text-[var(--color-ink)] tracking-wide">
                     Email
@@ -182,7 +182,7 @@ export default function ContactPage() {
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="your@email.com"
+                    placeholder={f.placeholder_email_1 ?? "your@email.com"}
                     required
                     className={`px-4 py-3 text-sm bg-[var(--color-paper)] border rounded-sm outline-none transition-colors placeholder:text-[var(--color-muted-foreground)] ${
                       errors.email
@@ -195,7 +195,7 @@ export default function ContactPage() {
                   )}
                 </div>
 
-                {/* Topic */}
+                {/* {f.label_topic_1 ?? "Topic"} */}
                 <div className="flex flex-col gap-2">
                   <label className="text-xs font-medium text-[var(--color-ink)] tracking-wide">
                     Topic
@@ -224,7 +224,7 @@ export default function ContactPage() {
                   <textarea
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="What is on your mind?"
+                    placeholder={f.placeholder_message_1 ?? "What is on your mind?"}
                     rows={6}
                     maxLength={1200}
                     required

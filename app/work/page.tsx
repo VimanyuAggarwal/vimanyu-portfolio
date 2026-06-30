@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Work",
@@ -8,71 +9,73 @@ export const metadata: Metadata = {
     "Selected work across product storytelling, launch messaging, conversion thinking, and customer trust.",
 };
 
-const projects = [
+
+
+
+
+export default function WorkPage() {
+  const { data: cmsPage } = fetchPage('work')
+  const f = useFields(cmsPage)
+  const projects = [
   {
     index: "01",
     slug: "chargebee-checkout",
-    title: "Chargebee Checkout",
-    subtitle: "Positioning a checkout experience as a growth engine, not just a payment screen.",
+    title: (f.data_projects_1 ?? "Chargebee Checkout"),
+    subtitle: (f.data_projects_2 ?? "Positioning a checkout experience as a growth engine, not just a payment screen."),
     year: "2025",
-    tags: ["Product Marketing", "Messaging", "Launch Content", "Content Strategy"],
+    tags: [(f.data_projects_9 ?? "Product Marketing"), (f.data_projects_10 ?? "Messaging"), (f.data_projects_11 ?? "Launch Content"), (f.data_projects_12 ?? "Content Strategy")],
     summary:
-      "Translated a technically rich checkout product into a compelling buyer-facing experience. Long-form guides, landing page messaging, demo framing, internal hype, and a full launch documentation system.",
-    accent: "var(--color-rust)",
+      (f.data_projects_3 ?? "Translated a technically rich checkout product into a compelling buyer-facing experience. Long-form guides, landing page messaging, demo framing, internal hype, and a full launch documentation system."),
+    accent: (f.data_projects_4 ?? "var(--color-rust)"),
     featured: true,
   },
   {
     index: "02",
     slug: "chargebee-premium-support",
-    title: "Premium Support",
-    subtitle: "Positioning support as a strategic accelerator for upmarket customers.",
+    title: (f.data_projects_5 ?? "Premium Support"),
+    subtitle: (f.data_projects_6 ?? "Positioning support as a strategic accelerator for upmarket customers."),
     year: "2025",
-    tags: ["Sales Enablement", "Messaging", "ICP Framing", "Collateral"],
+    tags: [(f.data_projects_13 ?? "Sales Enablement"), "Messaging", (f.data_projects_15 ?? "ICP Framing"), (f.data_projects_16 ?? "Collateral")],
     summary:
-      "Shifted the narrative from generic support-as-safety-net to strategic value layer. Built messaging architecture across the full sales cycle.",
-    accent: "var(--color-brass)",
+      (f.data_projects_7 ?? "Shifted the narrative from generic support-as-safety-net to strategic value layer. Built messaging architecture across the full sales cycle."),
+    accent: (f.data_projects_8 ?? "var(--color-brass)"),
     featured: true,
   },
 ];
-
-const writingWork = [
-  "Ultimate Guide to a Seamless Checkout Experience",
-  "Unboxing Chargebee Checkout",
-  "Declutter and Systemize Your Product Catalog",
-  "Landing page messaging systems",
-  "Launch documentation repositories",
+  const writingWork = [
+  (f.data_writingWork_17 ?? "Ultimate Guide to a Seamless Checkout Experience"),
+  (f.data_writingWork_18 ?? "Unboxing Chargebee Checkout"),
+  (f.data_writingWork_19 ?? "Declutter and Systemize Your Product Catalog"),
+  (f.data_writingWork_20 ?? "Landing page messaging systems"),
+  (f.data_writingWork_21 ?? "Launch documentation repositories"),
 ];
-
-const skillGroups = [
+  const skillGroups = [
   {
-    group: "Product storytelling",
-    items: ["Messaging architecture", "Positioning", "Narrative systems", "Content strategy", "Launch storytelling"],
+    group: (f.data_skillGroups_22 ?? "Product storytelling"),
+    items: [(f.data_skillGroups_26 ?? "Messaging architecture"), "Positioning", (f.data_skillGroups_28 ?? "Narrative systems"), (f.data_skillGroups_29 ?? "Content strategy"), (f.data_skillGroups_30 ?? "Launch storytelling")],
   },
   {
-    group: "Product & growth understanding",
-    items: ["Checkout journeys", "Conversion thinking", "Customer trust", "Retention narratives", "GTM alignment"],
+    group: (f.data_skillGroups_23 ?? "Product & growth understanding"),
+    items: [(f.data_skillGroups_31 ?? "Checkout journeys"), (f.data_skillGroups_32 ?? "Conversion thinking"), (f.data_skillGroups_33 ?? "Customer trust"), (f.data_skillGroups_34 ?? "Retention narratives"), (f.data_skillGroups_35 ?? "GTM alignment")],
   },
   {
-    group: "Systems & operations",
-    items: ["Documentation", "Internal repositories", "Cross-functional workflows", "Sales enablement", "Feedback loops"],
+    group: (f.data_skillGroups_24 ?? "Systems & operations"),
+    items: [(f.data_skillGroups_36 ?? "Documentation"), (f.data_skillGroups_37 ?? "Internal repositories"), (f.data_skillGroups_38 ?? "Cross-functional workflows"), (f.data_skillGroups_39 ?? "Sales enablement"), (f.data_skillGroups_40 ?? "Feedback loops")],
   },
   {
-    group: "Creative execution",
-    items: ["Long-form writing", "Page structure", "Demo storytelling", "Vision boards", "Motion / After Effects"],
+    group: (f.data_skillGroups_25 ?? "Creative execution"),
+    items: [(f.data_skillGroups_41 ?? "Long-form writing"), (f.data_skillGroups_42 ?? "Page structure"), (f.data_skillGroups_43 ?? "Demo storytelling"), (f.data_skillGroups_44 ?? "Vision boards"), (f.data_skillGroups_45 ?? "Motion / After Effects")],
   },
 ];
-
-const filterTags = [
-  "All",
-  "Product marketing",
+  const filterTags = [
+  (f.data_filterTags_46 ?? "All"),
+  (f.data_filterTags_47 ?? "Product marketing"),
   "Messaging",
   "Checkout",
-  "Customer experience",
+  (f.data_filterTags_50 ?? "Customer experience"),
   "Sales enablement",
-  "Content systems",
+  (f.data_filterTags_52 ?? "Content systems"),
 ];
-
-export default function WorkPage() {
   return (
     <div className="pt-32 pb-24">
       {/* Header */}
@@ -92,12 +95,10 @@ export default function WorkPage() {
               lineHeight: 1.05,
             }}
           >
-            Work where narrative and system design collide.
+            {f.hero_title_1 ?? "Work where narrative and system design collide."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed max-w-md">
-            The projects here span product storytelling, launch messaging, conversion thinking,
-            internal alignment, and customer trust. I like work where the question is not just
-            &ldquo;what does this do&rdquo; but &ldquo;why should anyone believe it.&rdquo;
+            {f.hero_description_1 ?? "The projects here span product storytelling, launch messaging, conversion thinking,\n            internal alignment, and customer trust. I like work where the question is not just\n            “what does this do” but “why should anyone believe it.”"}
           </p>
         </div>
 
@@ -189,7 +190,7 @@ export default function WorkPage() {
         </div>
       </div>
 
-      {/* Writing that shipped */}
+      {/* {f.writing_section_label_1 ?? "Writing that shipped"} */}
       <div className="border-t border-[var(--color-chalk)] py-24 mt-16 bg-[var(--color-chalk)]/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
@@ -198,8 +199,7 @@ export default function WorkPage() {
                 <span>Writing that shipped</span>
               </div>
               <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
-                I do not see content as decoration around product. I see it as part of how
-                product becomes legible, trusted, and adopted.
+                {f.writing_description_1 ?? "I do not see content as decoration around product. I see it as part of how\n                product becomes legible, trusted, and adopted."}
               </p>
             </div>
             <div className="md:col-span-2">
@@ -220,7 +220,7 @@ export default function WorkPage() {
                 href="/writing"
                 className="inline-flex items-center gap-2 mt-8 text-sm text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors"
               >
-                See all writing <ArrowUpRight size={14} />
+                {f.writing_link_label_1 ?? "See all writing"} <ArrowUpRight size={14} />
               </Link>
             </div>
           </div>
@@ -230,11 +230,10 @@ export default function WorkPage() {
       {/* Skills */}
       <div className="py-24 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="doc-line mb-12">
-          <span>Capabilities</span>
+          <span>{f.capabilities_label_1 ?? "Capabilities"}</span>
         </div>
         <p className="text-sm text-[var(--color-graphite)] mb-12 max-w-xl leading-relaxed">
-          My skills are less about job-title buckets and more about where I am useful: making
-          products clearer, launches sharper, systems cleaner, and experiences easier to trust.
+          {f.capabilities_description_1 ?? "My skills are less about job-title buckets and more about where I am useful: making\n          products clearer, launches sharper, systems cleaner, and experiences easier to trust."}
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {skillGroups.map((group) => (
