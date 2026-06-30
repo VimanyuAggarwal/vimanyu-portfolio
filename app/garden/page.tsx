@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sprout, Leaf, TreePine } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Garden",
@@ -98,7 +99,9 @@ const stateConfig = {
 
 const allTags = Array.from(new Set(notes.flatMap((n) => n.tags)));
 
-export default function GardenPage() {
+export default async function GardenPage() {
+  const { data: cmsPage } = await fetchPage('garden')
+  const f = useFields(cmsPage)
   const byState = {
     evergreen: notes.filter((n) => n.state === "evergreen"),
     growing: notes.filter((n) => n.state === "growing"),
@@ -110,7 +113,7 @@ export default function GardenPage() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="doc-line mb-10">
-          <span>Garden</span>
+          <span>{f.garden_breadcrumb_1 ?? "Garden"}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-end mb-16">
@@ -124,12 +127,10 @@ export default function GardenPage() {
               lineHeight: 1.05,
             }}
           >
-            Not every thought deserves to wait for polish.
+            {f.hero_headline_1 ?? "Not every thought deserves to wait for polish."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            This garden is where ideas stay alive while I am still learning what they mean.
-            Notes grow from seedlings into something more stable, or they stay rough and that
-            is fine too.
+            {f.hero_subtext_1 ?? "This garden is where ideas stay alive while I am still learning what they mean.\n            Notes grow from seedlings into something more stable, or they stay rough and that\n            is fine too."}
           </p>
         </div>
 
@@ -142,10 +143,10 @@ export default function GardenPage() {
                 <Icon size={14} style={{ color: config.color }} />
                 <div>
                   <span className="text-xs font-medium text-[var(--color-ink)]">
-                    {config.label}
+                    {f.seedling_label_1 ?? config.label}
                   </span>
                   <span className="text-xs text-[var(--color-muted-foreground)] ml-2">
-                    — {config.description}
+                    — {f.seedling_description_1 ?? config.description}
                   </span>
                 </div>
               </div>
@@ -156,7 +157,7 @@ export default function GardenPage() {
         {/* Tags filter */}
         <div className="flex flex-wrap gap-2 mb-12">
           <span className="px-3 py-1.5 text-xs font-medium rounded-sm border bg-[var(--color-ink)] text-[var(--color-paper)] border-[var(--color-ink)] cursor-pointer">
-            All
+            {f.filter_all_label_1 ?? "All"}
           </span>
           {allTags.map((tag) => (
             <span
@@ -183,7 +184,7 @@ export default function GardenPage() {
                   className="text-sm font-medium"
                   style={{ color: config.color, fontFamily: "var(--font-display)", fontWeight: 500 }}
                 >
-                  {config.label}
+                  {f.growing_label_1 ?? config.label}
                 </h2>
                 <span className="text-xs text-[var(--color-muted-foreground)]">
                   {stateNotes.length} {stateNotes.length === 1 ? "note" : "notes"}
@@ -201,7 +202,7 @@ export default function GardenPage() {
                       <div className="flex items-center gap-2">
                         <Icon size={12} style={{ color: config.color }} />
                         <span className="text-[10px] font-medium uppercase tracking-wider" style={{ color: config.color }}>
-                          {config.label}
+                          {f.evergreen_label_1 ?? config.label}
                         </span>
                       </div>
                       <span className="text-[10px] font-mono text-[var(--color-muted-foreground)]">

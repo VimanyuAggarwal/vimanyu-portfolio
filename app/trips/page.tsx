@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Trips",
@@ -23,19 +24,21 @@ const trips = [
   },
 ];
 
-const placeholders = [
-  { label: "Archive import pending", sub: "Pre-2026 trips" },
-  { label: "Archive import pending", sub: "2024 travels" },
-  { label: "Archive import pending", sub: "2023 travels" },
-];
 
-export default function TripsPage() {
+export default async function TripsPage() {
+  const { data: cmsPage } = await fetchPage('trips')
+  const f = useFields(cmsPage)
+  const placeholders = [
+  { label: (f.data_placeholders_7 ?? "Archive import pending"), sub: (f.data_placeholders_8 ?? "Pre-2026 trips") },
+  { label: "Archive import pending", sub: (f.data_placeholders_10 ?? "2024 travels") },
+  { label: "Archive import pending", sub: (f.data_placeholders_12 ?? "2023 travels") },
+];
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="doc-line mb-10">
-          <span>Trips</span>
+          <span>{f.header_1 ?? "Trips"}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-end mb-20">
@@ -49,11 +52,10 @@ export default function TripsPage() {
               lineHeight: 1.05,
             }}
           >
-            I want to remember places the way they actually changed me.
+            {f.hero_headline_1 ?? "I want to remember places the way they actually changed me."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Through routes, textures, wrong turns, conversations, weather, and whatever stayed
-            in my head long after the trip ended. Not a highlight reel — a record.
+            {f.hero_subline_1 ?? "Through routes, textures, wrong turns, conversations, weather, and whatever stayed in my head long after the trip ended. Not a highlight reel — a record."}
           </p>
         </div>
 
@@ -104,14 +106,14 @@ export default function TripsPage() {
                 <div className="flex flex-wrap items-center gap-4 mb-4">
                   <div className="flex items-center gap-1.5 text-xs text-[var(--color-muted-foreground)]">
                     <MapPin size={12} />
-                    {trip.place}
+                    {f.trip_place_1 ?? trip.place}
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-[var(--color-muted-foreground)]">
                     <Calendar size={12} />
-                    {trip.dates}
+                    {f.trip_dates_1 ?? trip.dates}
                   </div>
                   <span className="text-[10px] font-medium tracking-wider uppercase px-2 py-0.5 rounded-sm bg-[var(--color-chalk)] text-[var(--color-graphite)]">
-                    {trip.type}
+                    {f.trip_type_1 ?? trip.type}
                   </span>
                 </div>
 
@@ -125,31 +127,31 @@ export default function TripsPage() {
                     letterSpacing: "-0.01em",
                   }}
                 >
-                  {trip.title}
+                  {f.trip_title_1 ?? trip.title}
                 </h2>
 
                 <p className="text-sm text-[var(--color-graphite)] leading-relaxed mb-6 max-w-xl">
-                  {trip.summary}
+                  {f.trip_summary_1 ?? trip.summary}
                 </p>
 
                 <div className="flex flex-col gap-4">
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      Best memory
+                      {f.label_best_memory_1 ?? "Best memory"}
                     </div>
                     <p
                       className="text-sm leading-relaxed text-[var(--color-graphite)] italic"
                       style={{ fontFamily: "var(--font-display)", fontSize: "1rem" }}
                     >
-                      &ldquo;{trip.bestMemory}&rdquo;
+                      &ldquo;{f.trip_best_memory_1 ?? trip.bestMemory}&rdquo;
                     </p>
                   </div>
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      One thing I learned
+                      {f.label_learned_1 ?? "One thing I learned"}
                     </div>
                     <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
-                      {trip.learned}
+                      {f.trip_learned_1 ?? trip.learned}
                     </p>
                   </div>
                 </div>
@@ -185,7 +187,7 @@ export default function TripsPage() {
                     {trip.photos} photos
                   </span>
                   <button className="inline-flex items-center gap-1 text-xs text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors">
-                    See all <ArrowUpRight size={12} />
+                    {f.button_see_all_1 ?? "See all"} <ArrowUpRight size={12} />
                   </button>
                 </div>
               </div>
