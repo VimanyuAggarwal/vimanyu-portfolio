@@ -1,36 +1,41 @@
 import type { Metadata } from "next";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Now",
   description: "What Vimanyu is focused on right now. Not a feed. Not a highlight reel. Just the honest current state.",
 };
 
-const sections = [
+
+export default async function NowPage() {
+  const { data: cmsPage } = await fetchPage('now')
+  const f = useFields(cmsPage)
+  const sections = [
   {
     id: "focused",
-    label: "What I am focused on",
+    label: (f.data_sections_1 ?? "What I am focused on"),
     color: "var(--color-rust)",
     content: [
-      "Right now I am thinking a lot about clarity, systems, and personal documentation. I want my work to get sharper, my writing to get more honest, and my digital life to feel less fragmented. This site is part of that effort.",
-      "I am also thinking about how products earn trust before they ask for anything — what the accumulation of small, well-made decisions does for the quality of a first impression.",
+      (f.data_sections_6 ?? "Right now I am thinking a lot about clarity, systems, and personal documentation. I want my work to get sharper, my writing to get more honest, and my digital life to feel less fragmented. This site is part of that effort."),
+      (f.data_sections_7 ?? "I am also thinking about how products earn trust before they ask for anything — what the accumulation of small, well-made decisions does for the quality of a first impression."),
     ],
   },
   {
     id: "learning",
-    label: "What I am learning",
+    label: (f.data_sections_2 ?? "What I am learning"),
     color: "var(--color-brass)",
     content: [
-      "The structural mechanics of how messaging compounds. What makes a positioning statement still hold true twelve months after it was written.",
-      "How to write shorter. I have always been drawn to thoroughness. I am learning that the most useful thing is often what you remove.",
+      (f.data_sections_8 ?? "The structural mechanics of how messaging compounds. What makes a positioning statement still hold true twelve months after it was written."),
+      (f.data_sections_9 ?? "How to write shorter. I have always been drawn to thoroughness. I am learning that the most useful thing is often what you remove."),
     ],
   },
   {
     id: "reading",
-    label: "What I am reading and watching",
+    label: (f.data_sections_3 ?? "What I am reading and watching"),
     color: "var(--color-moss)",
     content: [
-      "Thinking in Systems — Donella Meadows. A systems primer that keeps revealing itself in everything I look at.",
-      "Revisiting some Craig Mod essays on walking, place, and documentation. He makes observation feel like a practice worth taking seriously.",
+      (f.data_sections_10 ?? "Thinking in Systems — Donella Meadows. A systems primer that keeps revealing itself in everything I look at."),
+      (f.data_sections_11 ?? "Revisiting some Craig Mod essays on walking, place, and documentation. He makes observation feel like a practice worth taking seriously."),
     ],
     list: [
       { type: "Book", name: "Thinking in Systems — Donella Meadows" },
@@ -40,30 +45,28 @@ const sections = [
   },
   {
     id: "location",
-    label: "Where I have been recently",
+    label: (f.data_sections_4 ?? "Where I have been recently"),
     color: "var(--color-graphite)",
     content: [
-      "Based in India. The last trip was Tokyo in February — slower than I expected, which turned out to be exactly right. Currently thinking about where the next one goes.",
+      (f.data_sections_12 ?? "Based in India. The last trip was Tokyo in February — slower than I expected, which turned out to be exactly right. Currently thinking about where the next one goes."),
     ],
   },
   {
     id: "changing",
-    label: "What is changing in how I work",
+    label: (f.data_sections_5 ?? "What is changing in how I work"),
     color: "var(--color-brass)",
     content: [
-      "I am writing more, sharing less. There is a version of publishing that is about visibility. I am more interested in the version that is about thinking clearly.",
-      "I am also becoming more interested in the space between product and storytelling where neither vocabulary quite works — where you have to invent the frame before you can use it.",
+      (f.data_sections_13 ?? "I am writing more, sharing less. There is a version of publishing that is about visibility. I am more interested in the version that is about thinking clearly."),
+      (f.data_sections_14 ?? "I am also becoming more interested in the space between product and storytelling where neither vocabulary quite works — where you have to invent the frame before you can use it."),
     ],
   },
 ];
-
-export default function NowPage() {
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="doc-line mb-10">
-          <span>Now</span>
+          <span>{f.header_label_1 ?? "Now"}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-16 items-end mb-20">
@@ -77,15 +80,14 @@ export default function NowPage() {
               lineHeight: 1.05,
             }}
           >
-            The honest current state.
+            {f.hero_title_1 ?? "The honest current state."}
           </h1>
           <div>
             <p className="text-base text-[var(--color-graphite)] leading-relaxed mb-4">
-              This is the big-picture version of what I am focused on right now. Not a feed.
-              Not a highlight reel. A page in the tradition of Derek Sivers&apos; /now movement.
+              {f.hero_description_1 ?? "This is the big-picture version of what I am focused on right now. Not a feed. Not a highlight reel. A page in the tradition of Derek Sivers' /now movement."}
             </p>
             <p className="text-xs font-mono text-[var(--color-muted-foreground)]">
-              Last updated: April 2026
+              {f.hero_last_updated_1 ?? "Last updated: April 2026"}
             </p>
           </div>
         </div>
@@ -142,16 +144,16 @@ export default function NowPage() {
         {/* Footer note */}
         <div className="pt-16">
           <p className="text-xs text-[var(--color-muted-foreground)] max-w-md leading-relaxed">
-            This page is manually updated. The idea comes from{" "}
+            {f.footer_note_1 ?? "This page is manually updated. The idea comes from "}{" "}
             <a
-              href="https://nownownow.com/about"
+              href={f.cta_1_href ?? "https://nownownow.com/about"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-brass)] hover:text-[var(--color-rust)] transition-colors link-underline"
             >
-              Derek Sivers and the /now movement
+              {f.footer_link_text_1 ?? "Derek Sivers and the /now movement"}
             </a>
-            . If you have your own /now page, I would be curious to read it.
+            {f.footer_note_2 ?? ". If you have your own /now page, I would be curious to read it."}
           </p>
         </div>
       </div>

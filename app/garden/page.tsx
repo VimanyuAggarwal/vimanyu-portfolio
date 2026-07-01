@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sprout, Leaf, TreePine } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Garden",
@@ -98,7 +99,9 @@ const stateConfig = {
 
 const allTags = Array.from(new Set(notes.flatMap((n) => n.tags)));
 
-export default function GardenPage() {
+export default async function GardenPage() {
+  const { data: cmsPage } = await fetchPage('garden')
+  const f = useFields(cmsPage)
   const byState = {
     evergreen: notes.filter((n) => n.state === "evergreen"),
     growing: notes.filter((n) => n.state === "growing"),
@@ -110,7 +113,7 @@ export default function GardenPage() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="doc-line mb-10">
-          <span>Garden</span>
+          <span>{f.heading_1 ?? "Garden"}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-end mb-16">
@@ -124,12 +127,10 @@ export default function GardenPage() {
               lineHeight: 1.05,
             }}
           >
-            Not every thought deserves to wait for polish.
+            {f.hero_title_1 ?? "Not every thought deserves to wait for polish."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            This garden is where ideas stay alive while I am still learning what they mean.
-            Notes grow from seedlings into something more stable, or they stay rough and that
-            is fine too.
+            {f.hero_description_1 ?? "This garden is where ideas stay alive while I am still learning what they mean.\n            Notes grow from seedlings into something more stable, or they stay rough and that\n            is fine too."}
           </p>
         </div>
 
