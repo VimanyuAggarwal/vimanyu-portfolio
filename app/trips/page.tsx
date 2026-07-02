@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Trips",
@@ -23,19 +24,21 @@ const trips = [
   },
 ];
 
-const placeholders = [
-  { label: "Archive import pending", sub: "Pre-2026 trips" },
-  { label: "Archive import pending", sub: "2024 travels" },
-  { label: "Archive import pending", sub: "2023 travels" },
-];
 
-export default function TripsPage() {
+export default async function TripsPage() {
+  const { data: cmsPage } = await fetchPage('trips')
+  const f = useFields(cmsPage)
+  const placeholders = [
+  { label: (f.data_placeholders_7 ?? "Archive import pending"), sub: (f.data_placeholders_8 ?? "Pre-2026 trips") },
+  { label: "Archive import pending", sub: (f.data_placeholders_10 ?? "2024 travels") },
+  { label: "Archive import pending", sub: (f.data_placeholders_12 ?? "2023 travels") },
+];
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="doc-line mb-10">
-          <span>Trips</span>
+          <span>{f.header_1 ?? "Trips"}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-end mb-20">
@@ -49,11 +52,10 @@ export default function TripsPage() {
               lineHeight: 1.05,
             }}
           >
-            I want to remember places the way they actually changed me.
+            {f.heading_1 ?? "I want to remember places the way they actually changed me."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Through routes, textures, wrong turns, conversations, weather, and whatever stayed
-            in my head long after the trip ended. Not a highlight reel — a record.
+            {f.para_1 ?? "Through routes, textures, wrong turns, conversations, weather, and whatever stayed\n            in my head long after the trip ended. Not a highlight reel — a record."}
           </p>
         </div>
 
@@ -72,7 +74,7 @@ export default function TripsPage() {
               `,
             }}
           />
-          {/* Tokyo marker */}
+          {/* {f.marker_label_1 ?? "Tokyo"} marker */}
           <div className="absolute" style={{ top: "38%", left: "80%" }}>
             <div className="flex flex-col items-center">
               <div className="w-2 h-2 rounded-full bg-[var(--color-brass)] relative">
@@ -135,7 +137,7 @@ export default function TripsPage() {
                 <div className="flex flex-col gap-4">
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      Best memory
+                      {f.best_memory_label_1 ?? "Best memory"}
                     </div>
                     <p
                       className="text-sm leading-relaxed text-[var(--color-graphite)] italic"
@@ -146,7 +148,7 @@ export default function TripsPage() {
                   </div>
                   <div>
                     <div className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-muted-foreground)] mb-1.5">
-                      One thing I learned
+                      {f.learned_label_1 ?? "One thing I learned"}
                     </div>
                     <p className="text-sm text-[var(--color-graphite)] leading-relaxed">
                       {trip.learned}

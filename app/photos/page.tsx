@@ -1,52 +1,13 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
+import { fetchPage, useFields } from '../../lib/vunora'
 
 export const metadata: Metadata = {
   title: "Photos",
   description: "A curated archive of frames worth keeping.",
 };
 
-const series = [
-  {
-    name: "Tokyo in side streets",
-    place: "Tokyo, Japan",
-    date: "February 2026",
-    count: 12,
-    accent: "var(--color-midnight)",
-    lightAccent: "#1a2a3a",
-  },
-];
 
-const featuredPhotos = [
-  {
-    title: "Station platform, blue hour",
-    place: "Tokyo, Japan",
-    date: "February 14, 2026",
-    caption: "Waiting becomes its own mood.",
-    size: "tall",
-  },
-  {
-    title: "Convenience store, 3am",
-    place: "Shinjuku, Tokyo",
-    date: "February 15, 2026",
-    caption: "The city stays on because someone always needs it to.",
-    size: "wide",
-  },
-  {
-    title: "Alley geometry",
-    place: "Yanaka, Tokyo",
-    date: "February 16, 2026",
-    caption: "Old neighborhoods hold their shape long after everything around them changes.",
-    size: "square",
-  },
-  {
-    title: "Umbrella field",
-    place: "Shibuya, Tokyo",
-    date: "February 17, 2026",
-    caption: "Coordination without communication.",
-    size: "square",
-  },
-];
 
 const gradients = [
   "linear-gradient(135deg, #1a2a3a 0%, #0d1822 100%)",
@@ -55,7 +16,49 @@ const gradients = [
   "linear-gradient(150deg, #1e2025 0%, #12141a 100%)",
 ];
 
-export default function PhotosPage() {
+export default async function PhotosPage() {
+  const { data: cmsPage } = await fetchPage('photos')
+  const f = useFields(cmsPage)
+  const series = [
+  {
+    name: "Tokyo in side streets",
+    place: (f.data_series_1 ?? "Tokyo, Japan"),
+    date: (f.data_series_2 ?? "February 2026"),
+    count: 12,
+    accent: (f.data_series_3 ?? "var(--color-midnight)"),
+    lightAccent: "#1a2a3a",
+  },
+];
+  const featuredPhotos = [
+  {
+    title: (f.data_featuredPhotos_4 ?? "Station platform, blue hour"),
+    place: "Tokyo, Japan",
+    date: (f.data_featuredPhotos_6 ?? "February 14, 2026"),
+    caption: (f.data_featuredPhotos_7 ?? "Waiting becomes its own mood."),
+    size: (f.data_featuredPhotos_8 ?? "tall"),
+  },
+  {
+    title: (f.data_featuredPhotos_9 ?? "Convenience store, 3am"),
+    place: (f.data_featuredPhotos_10 ?? "Shinjuku, Tokyo"),
+    date: (f.data_featuredPhotos_11 ?? "February 15, 2026"),
+    caption: (f.data_featuredPhotos_12 ?? "The city stays on because someone always needs it to."),
+    size: (f.data_featuredPhotos_13 ?? "wide"),
+  },
+  {
+    title: (f.data_featuredPhotos_14 ?? "Alley geometry"),
+    place: (f.data_featuredPhotos_15 ?? "Yanaka, Tokyo"),
+    date: (f.data_featuredPhotos_16 ?? "February 16, 2026"),
+    caption: (f.data_featuredPhotos_17 ?? "Old neighborhoods hold their shape long after everything around them changes."),
+    size: (f.data_featuredPhotos_18 ?? "square"),
+  },
+  {
+    title: (f.data_featuredPhotos_19 ?? "Umbrella field"),
+    place: (f.data_featuredPhotos_20 ?? "Shibuya, Tokyo"),
+    date: (f.data_featuredPhotos_21 ?? "February 17, 2026"),
+    caption: (f.data_featuredPhotos_22 ?? "Coordination without communication."),
+    size: "square",
+  },
+];
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -75,17 +78,16 @@ export default function PhotosPage() {
               lineHeight: 1.05,
             }}
           >
-            Frames I keep returning to.
+            {f.heading_1 ?? "Frames I keep returning to."}
           </h1>
           <p className="text-base text-[var(--color-graphite)] leading-relaxed">
-            Not because they are perfect, but because they hold a feeling I do not want to
-            lose. Photography is memory with better compression.
+            {f.para_1 ?? "Not because they are perfect, but because they hold a feeling I do not want to lose. Photography is memory with better compression."}
           </p>
         </div>
 
         {/* View modes */}
         <div className="flex gap-3 mb-12">
-          {["Featured", "Contact sheet", "By place", "By year"].map((mode, i) => (
+          {["Featured", (f.contact_sheet_label_1 ?? "Contact sheet"), "By place", "By year"].map((mode, i) => (
             <button
               key={mode}
               className={`px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
@@ -194,11 +196,10 @@ export default function PhotosPage() {
         {/* Archive placeholder */}
         <div className="py-16 border-t border-[var(--color-chalk)]">
           <div className="doc-line mb-8">
-            <span>Archive import</span>
+            <span>{f.archive_label_1 ?? "Archive import"}</span>
           </div>
           <p className="text-sm text-[var(--color-muted-foreground)] leading-relaxed max-w-md">
-            Photos from earlier years are being curated and imported. The archive will grow as
-            selections are made. Quantity is not the point — the frames worth keeping are.
+            {f.archive_description_1 ?? "Photos from earlier years are being curated and imported. The archive will grow as selections are made. Quantity is not the point — the frames worth keeping are."}
           </p>
         </div>
       </div>
